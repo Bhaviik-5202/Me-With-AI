@@ -1,0 +1,21 @@
+Place your MP3 audio files here, named:
+
+song1.mp3
+song2.mp3
+song3.mp3
+song4.mp3
+song5.mp3
+song6.mp3
+song7.mp3
+song8.mp3
+song9.mp3
+song10.mp3
+song11.mp3
+song12.mp3
+
+These names map directly to the `src` fields in script.js (the `songs` array).
+You can rename your own MP3 files to match, or edit script.js to point to
+whatever filenames you use.
+
+If a file is missing, the player UI still works (title/artist/cover update,
+progress bar runs) but no sound will play and a toast notification will appear.

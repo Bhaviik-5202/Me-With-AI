@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Clone</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <!-- Toast notification container -->
+  <div id="toast-container"></div>
+
+  <div class="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fa-brands fa-spotify"></i>
+          <span>Spotify</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li class="nav-item active" data-view="home"><i class="fa-solid fa-house"></i><span>Home</span></li>
+          <li class="nav-item" data-view="search"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></li>
+          <li class="nav-item" data-view="library"><i class="fa-solid fa-book"></i><span>Your Library</span></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-actions">
+        <button class="sidebar-action" id="createPlaylistBtn">
+          <span class="action-icon plus"><i class="fa-solid fa-plus"></i></span>
+          <span>Create Playlist</span>
+        </button>
+        <button class="sidebar-action" id="likedSongsBtn">
+          <span class="action-icon liked"><i class="fa-solid fa-heart"></i></span>
+          <span>Liked Songs</span>
+        </button>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="playlist-list" id="userPlaylistList">
+        <!-- User playlists injected here -->
+      </div>
+    </aside>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="main-content">
+      <!-- Top bar -->
+      <header class="topbar">
+        <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="nav-arrows">
+          <button class="nav-btn"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="nav-btn"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="search-bar" id="searchBarWrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="What do you want to listen to?" />
+          <i class="fa-solid fa-xmark clear-search" id="clearSearch"></i>
+        </div>
+        <div class="topbar-right">
+          <button class="user-btn"><i class="fa-solid fa-user"></i></button>
+        </div>
+      </header>
+
+      <!-- Dynamic content sections -->
+      <div class="content" id="content">
+
+        <!-- HOME VIEW -->
+        <section class="view active-view" id="homeView">
+          <div class="section-block">
+            <h2 class="section-title">Good evening</h2>
+            <div class="grid quick-grid" id="quickGrid"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">Featured Playlists</h2>
+              <span class="show-all">Show all</span>
+            </div>
+            <div class="grid card-grid" id="featuredGrid"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">Recently Played</h2>
+              <span class="show-all">Show all</span>
+            </div>
+            <div class="grid card-grid" id="recentGrid"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">Popular Albums</h2>
+              <span class="show-all">Show all</span>
+            </div>
+            <div class="grid card-grid" id="albumsGrid"></div>
+          </div>
+        </section>
+
+        <!-- SEARCH VIEW -->
+        <section class="view" id="searchView">
+          <h2 class="section-title">Search</h2>
+          <div class="search-results" id="searchResults">
+            <p class="empty-msg">Start typing to search songs...</p>
+          </div>
+        </section>
+
+        <!-- LIBRARY VIEW -->
+        <section class="view" id="libraryView">
+          <div class="section-header">
+            <h2 class="section-title">Your Library</h2>
+          </div>
+          <div class="library-list" id="libraryList"></div>
+        </section>
+
+        <!-- LIKED SONGS VIEW -->
+        <section class="view" id="likedView">
+          <div class="liked-header">
+            <div class="liked-cover"><i class="fa-solid fa-heart"></i></div>
+            <div>
+              <p class="liked-label">Playlist</p>
+              <h2 class="liked-title">Liked Songs</h2>
+              <p class="liked-count" id="likedCount">0 songs</p>
+            </div>
+          </div>
+          <div class="song-table" id="likedSongsTable"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ============ MODAL: CREATE PLAYLIST ============ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h3>Create Playlist</h3>
+      <input type="text" id="playlistNameInput" placeholder="Playlist name" maxlength="40" />
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelPlaylistBtn">Cancel</button>
+        <button class="btn-primary" id="confirmPlaylistBtn">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ BOTTOM MUSIC PLAYER ============ -->
+  <footer class="player-bar">
+    <div class="player-left">
+      <img id="playerCover" class="player-cover" src="images/placeholder.jpg" alt="cover" />
+      <div class="player-track-info">
+        <p class="player-track-title" id="playerTitle">No song selected</p>
+        <p class="player-track-artist" id="playerArtist">--</p>
+      </div>
+      <button class="icon-btn like-btn" id="playerLikeBtn"><i class="fa-regular fa-heart"></i></button>
+    </div>
+
+    <div class="player-center">
+      <div class="player-controls">
+        <button class="icon-btn" id="shuffleBtn" title="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+        <button class="icon-btn" id="prevBtn" title="Previous"><i class="fa-solid fa-backward-step"></i></button>
+        <button class="play-btn" id="playBtn" title="Play"><i class="fa-solid fa-play"></i></button>
+        <button class="icon-btn" id="nextBtn" title="Next"><i class="fa-solid fa-forward-step"></i></button>
+        <button class="icon-btn" id="repeatBtn" title="Repeat"><i class="fa-solid fa-repeat"></i></button>
+      </div>
+      <div class="progress-row">
+        <span class="time current-time" id="currentTime">0:00</span>
+        <div class="progress-bar" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-handle" id="progressHandle"></div>
+        </div>
+        <span class="time total-time" id="totalTime">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-right">
+      <button class="icon-btn" id="queueBtn" title="Queue"><i class="fa-solid fa-list"></i></button>
+      <button class="icon-btn" id="volumeIcon" title="Mute"><i class="fa-solid fa-volume-high"></i></button>
+      <div class="volume-bar" id="volumeBar">
+        <div class="volume-fill" id="volumeFill"></div>
+        <div class="volume-handle" id="volumeHandle"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hidden audio element -->
+  <audio id="audioPlayer"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
